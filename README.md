@@ -1,7 +1,5 @@
 # Matt Starr's Personal Website
 
-Welcome to the repository for my personal website!
-
 This site is built using [Jekyll](https://jekyllrb.com/) and the [Chirpy theme](https://github.com/cotes2020/jekyll-theme-chirpy).
 
 ## Local Development

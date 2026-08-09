@@ -4,7 +4,7 @@
   icon: "fab fa-github"
 
 - type: linkedin
-  icon: 'fab fa-linkedin'   # icons powered by <https://fontawesome.com/>
+  icon: 'fab fa-linkedin'
   url:  'https://linkedin.com/in/mattwstarr'                  # Fill with your Linkedin homepage
 
 - type: email
@@ -14,10 +14,11 @@
 - type: rss
   icon: "fas fa-rss"
   noblank: true
-# Uncomment and complete the url below to enable more contact options
+
+# icons powered by <https://fontawesome.com/>
 #
 # - type: mastodon
-#   icon: 'fab fa-mastodon'   # icons powered by <https://fontawesome.com/>
+#   icon: 'fab fa-mastodon'
 #   url:  ''                  # Fill with your Mastodon account page, rel="me" will be applied for verification
 #
 # - type: twitter
