@@ -8,8 +8,9 @@ To run this site locally, first install jekyll locally and use the provided scri
 
 ```bash
 sudo pacman -S ruby jekyll ruby-bundler
+bundle config set --local path vendor/bundle
 bundle install
-bash tools/run.sh
+tools/run.sh
 ```
 
 Then visit `http://localhost:4000` in your browser.
