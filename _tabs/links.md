@@ -17,6 +17,7 @@ Blogs, people, articles, and interviews from around the web that I've found wort
 - **[Techdirt](https://www.techdirt.com/)** - Tech policy, copyright, and internet culture journalism.
 - **[Jeff Johnson — Lapcat Software](https://lapcatsoftware.com/)** - Deep-dive macOS and Safari development blog.
 - **[Thomas Midena](https://thomid.me/)** - Personal site and writing.
+- **[George Hotz](https://geohot.github.io/blog/)** - Blog of George Hotz (geohot) on hacking, AI, and building things.
 - **[Hannah Cairo](https://sites.google.com/view/hannah-cairo/)** - Mathematician who disproved the Mizohata–Takeuchi conjecture.
 
 ## Articles, Essays & Interviews
