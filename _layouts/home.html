@@ -1,0 +1,108 @@
+---
+layout: default
+---
+
+{%- comment -%}
+  Home page (overrides the theme's paginated post list):
+    1. 2x2 grid of the four most recent posts
+    2. 1x3 row of the three most recent published projects
+    3. Quotes and Links boxes, each linking to its page and showing a random
+       entry picked in the browser, so it changes on every visit
+{%- endcomment -%}
+
+{% include lang.html %}
+
+{% assign recent_posts = site.posts | where_exp: 'item', 'item.hidden != true' %}
+
+<div class="home">
+  <section class="home-section" aria-labelledby="home-writing">
+    <div class="home-section-head">
+      <h2 id="home-writing">Latest writing</h2>
+      <a href="{{ '/weblog/' | relative_url }}">All posts<i class="fas fa-angle-right fa-fw ms-1"></i></a>
+    </div>
+
+    <div class="home-post-grid">
+      {% for post in recent_posts limit: 4 %}
+        <a class="home-card home-post" href="{{ post.url | relative_url }}">
+          <h3 class="home-post-title">{{ post.title }}</h3>
+          <p class="home-post-summary">{% include post-summary.html max_length=220 %}</p>
+          <span class="home-meta">
+            <i class="far fa-calendar fa-fw me-1"></i>{% include datetime.html date=post.date lang=lang %}
+          </span>
+        </a>
+      {% endfor %}
+    </div>
+  </section>
+
+  {% assign projects = site.projects | sort: 'date' | reverse %}
+  {% if projects.size > 0 %}
+    <section class="home-section" aria-labelledby="home-projects">
+      <div class="home-section-head">
+        <h2 id="home-projects">Projects</h2>
+        <a href="{{ '/projects/' | relative_url }}">All projects<i class="fas fa-angle-right fa-fw ms-1"></i></a>
+      </div>
+
+      <div class="home-project-row">
+        {% for project in projects limit: 3 %}
+          <a class="home-card home-project" href="{{ project.url | relative_url }}">
+            {% if project.image %}
+              <div class="project-card-img" role="img" aria-label="{{ project.image_alt | default: project.title | escape }}" style="background-image: url('{{ project.image | relative_url }}')"></div>
+            {% else %}
+              <div class="project-card-img project-card-img-empty"><i class="fas fa-screwdriver-wrench"></i></div>
+            {% endif %}
+            <h3 class="home-project-title">{{ project.title }}</h3>
+          </a>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+
+  <section class="home-section home-random-row" aria-label="Quotes and links">
+    <a class="home-card home-random" href="{{ '/quotes/' | relative_url }}">
+      <span class="home-random-head"><i class="fas fa-quote-left fa-fw me-1"></i>Quotes</span>
+      <div id="home-random-quote" data-src="{{ '/quotes/' | relative_url }}">
+        <p>A collection of quotes and passages I've picked up along the way.</p>
+      </div>
+    </a>
+
+    <a class="home-card home-random" href="{{ '/links/' | relative_url }}">
+      <span class="home-random-head"><i class="fas fa-link fa-fw me-1"></i>Links</span>
+      <div id="home-random-link" data-src="{{ '/links/' | relative_url }}">
+        <p>Blogs, people, articles, and interviews worth reading.</p>
+      </div>
+    </a>
+  </section>
+</div>
+
+<script>
+  (function () {
+    function pick(targetId, selector) {
+      var target = document.getElementById(targetId);
+      if (!target || !window.fetch || !window.DOMParser) return;
+      fetch(target.dataset.src)
+        .then(function (r) { return r.ok ? r.text() : Promise.reject(r.status); })
+        .then(function (html) {
+          var doc = new DOMParser().parseFromString(html, 'text/html');
+          var items = doc.querySelectorAll('main ' + selector);
+          if (!items.length) return;
+          var item = document.importNode(items[Math.floor(Math.random() * items.length)], true);
+          if (item.tagName === 'LI') {
+            var p = document.createElement('p');
+            p.append.apply(p, Array.from(item.childNodes));
+            item = p;
+          }
+          /* The whole box links to the Quotes/Links page, so inner links become plain text. */
+          item.querySelectorAll('a').forEach(function (a) {
+            var span = document.createElement('span');
+            span.className = 'home-random-title';
+            span.append.apply(span, Array.from(a.childNodes));
+            a.replaceWith(span);
+          });
+          target.replaceChildren(item);
+        })
+        .catch(function () {});
+    }
+    pick('home-random-quote', 'article .content > blockquote');
+    pick('home-random-link', 'article .content > ul > li');
+  })();
+</script>

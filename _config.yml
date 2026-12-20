@@ -148,7 +148,7 @@ pwa:
     deny_paths:
       # - "/example"  # URLs match `<SITE_URL>/example/*` will not be cached by the PWA
 
-paginate: 10
+# paginate: 10  # not used: the home page (_layouts/home.html) shows a fixed 4 posts, and paginating it would duplicate it at /page2/ etc.
 
 # The base URL of your site
 baseurl: ""
