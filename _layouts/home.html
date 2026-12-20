@@ -15,6 +15,10 @@ layout: default
 {% assign recent_posts = site.posts | where_exp: 'item', 'item.hidden != true' %}
 
 <div class="home">
+  {% if content != empty %}
+    <div class="home-intro">{{ content | markdownify }}</div>
+  {% endif %}
+
   <section class="home-section" aria-labelledby="home-writing">
     <div class="home-section-head">
       <h2 id="home-writing">Latest writing</h2>
