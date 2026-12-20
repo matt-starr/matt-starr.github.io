@@ -1,0 +1,7 @@
+{%- comment -%}
+  Sets `sorted_projects`: projects with a `year` newest first, then the
+  ones without a year in title order.
+{%- endcomment -%}
+{%- assign _dated = site.projects | where_exp: 'p', 'p.year' | sort: 'year' | reverse -%}
+{%- assign _undated = site.projects | where_exp: 'p', 'p.year == nil' | sort: 'title' -%}
+{%- assign sorted_projects = _dated | concat: _undated -%}

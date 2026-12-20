@@ -2,14 +2,13 @@
 layout: page
 ---
 
-{%- assign project_year = page.date | date: '%Y' -%}
-{%- if page.year -%}{%- assign project_year = page.year -%}{%- endif -%}
-
 <div class="project-page">
   <h1 class="dynamic-title">{{ page.title }}</h1>
-  <p class="project-meta text-muted">
-    <i class="far fa-calendar fa-fw me-1"></i>{{ project_year }}
-  </p>
+  {% if page.year %}
+    <p class="project-meta text-muted">
+      <i class="far fa-calendar fa-fw me-1"></i>{{ page.year }}
+    </p>
+  {% endif %}
 
   {% if page.image %}
     <img
@@ -23,7 +22,12 @@ layout: page
     <p class="lead">{{ page.summary }}</p>
   {% endif %}
 
-  {{ content }}
+  {% assign body = content | strip_html | strip %}
+  {% if body == '' %}
+    <p class="text-muted">Write-up coming soon.</p>
+  {% else %}
+    {{ content }}
+  {% endif %}
 
   {% if page.link %}
     <p class="mt-4">

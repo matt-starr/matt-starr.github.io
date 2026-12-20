@@ -5,7 +5,7 @@ layout: default
 {%- comment -%}
   Home page (overrides the theme's paginated post list):
     1. 2x2 grid of the four most recent posts
-    2. 1x3 row of the three most recent published projects
+    2. 1x3 row of the three most recent projects
     3. Quotes and Links boxes, each linking to its page and showing a random
        entry picked in the browser, so it changes on every visit
 {%- endcomment -%}
@@ -38,7 +38,7 @@ layout: default
     </div>
   </section>
 
-  {% assign projects = site.projects | sort: 'date' | reverse %}
+  {% include sorted-projects.html %}{% assign projects = sorted_projects %}
   {% if projects.size > 0 %}
     <section class="home-section" aria-labelledby="home-projects">
       <div class="home-section-head">
