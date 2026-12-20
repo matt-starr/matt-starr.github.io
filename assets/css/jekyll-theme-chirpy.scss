@@ -217,3 +217,21 @@ a.home-card {
   letter-spacing: 0.04em;
   opacity: 0.75;
 }
+
+/* Home, tab and project pages have nothing in the side panel: let the content
+   and footer use the full width. Posts (whose <article> has data-toc) keep it. */
+@media (min-width: 1200px) {
+  #main-wrapper:has(main .home),
+  #main-wrapper:has(main > article:not([data-toc])) {
+    #panel-wrapper {
+      display: none;
+    }
+
+    .row > main,
+    .row > footer,
+    .row > div {
+      flex: 0 0 100%;
+      max-width: 100%;
+    }
+  }
+}
