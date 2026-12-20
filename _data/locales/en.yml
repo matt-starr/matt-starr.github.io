@@ -1,0 +1,8 @@
+# Additions to the theme's English locale (Jekyll merges this with the
+# theme's own _data/locales/en.yml). The theme looks up each tab's name
+# here for the browser-tab title, keyed by the tab's file name.
+tabs:
+  weblog: Weblog
+  projects: Projects
+  links: Links
+  quotes: Quotes
