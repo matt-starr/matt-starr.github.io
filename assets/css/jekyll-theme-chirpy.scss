@@ -245,3 +245,19 @@ a.home-card {
     }
   }
 }
+
+/* Posts keep the narrower reading column, centred in the space the empty
+   side panel used to take */
+@media (min-width: 1200px) {
+  #main-wrapper:has(main > article[data-toc]) {
+    #panel-wrapper {
+      display: none;
+    }
+
+    .row > main,
+    .row > div {
+      margin-left: auto;
+      margin-right: auto;
+    }
+  }
+}
