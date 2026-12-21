@@ -1,0 +1,4 @@
+{%- comment -%} Light unless the visitor has chosen dark. Runs in <head>, so before first paint. {%- endcomment -%}
+<script>
+  if (Theme.isToggleable && Theme.isSystemTheme) Theme.update(Theme.Mode.LIGHT);
+</script>
