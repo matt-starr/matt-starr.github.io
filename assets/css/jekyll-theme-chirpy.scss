@@ -261,3 +261,19 @@ a.home-card {
     }
   }
 }
+
+/* ---------- Sidebar signature ---------- */
+
+/* The avatar is a transparent signature: no circle, black or white by theme */
+#sidebar #avatar {
+  border-radius: 0 !important;
+  box-shadow: none;
+
+  img {
+    filter: brightness(0);
+  }
+}
+
+[data-bs-theme='dark'] #sidebar #avatar img {
+  filter: brightness(0) invert(1);
+}
