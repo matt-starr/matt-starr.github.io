@@ -46,7 +46,7 @@ A collection of quotes and passages I've picked up along the way.
 
 > Shit don't change until you get up and wash yo' ass.
 >
-> - **Kendrick Lamar**
+> - **Kendrick Lamar**, *Institutionalized (TPAB)*
 
 > Out of the hottest fire comes the strongest steel.
 >
@@ -94,7 +94,7 @@ A collection of quotes and passages I've picked up along the way.
 
 > To love someone is to make plans with them.
 >
-> - **Dustin Gorton** *(paraphrased)*
+> - **[Dustin Gorton](https://everlastingcontrast.home.blog/tag/dustin-gorton/)** *(paraphrased)*
 
 > Money is a great servant, but a bad master.
 >
@@ -116,7 +116,7 @@ A collection of quotes and passages I've picked up along the way.
 
 > A smart engineer will design something that should work the first time; a good engineer knows it won't.
 >
-> - **Matt Brown**
+> - **[Matt Brown](https://www.youtube.com/@SuperfastMatt)**, *[Racecar](https://www.amazon.com.au/Racecar-Searching-Limit-Formula-Sae/dp/0984719318)*
 
 > To finish first, first you must finish.
 >
