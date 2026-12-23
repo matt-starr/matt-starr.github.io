@@ -80,7 +80,7 @@ A collection of quotes and passages I've picked up along the way.
 
 > It doesn't matter how much you've won before, you're not a winner until you win again.
 >
-> - **LeBron James**
+> - **[LeBron James](https://www.youtube.com/watch?v=_Ra6wkIoJp0)**
 
 ## Perspective, Money & People
 
@@ -106,7 +106,7 @@ A collection of quotes and passages I've picked up along the way.
 
 > To be acutely aware of one's own condition is a curse in and of itself.
 >
-> - **Me, maybe**
+> - **Made it up**
 
 ## Engineering
 
